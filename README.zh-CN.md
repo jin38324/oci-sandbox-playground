@@ -25,6 +25,14 @@ OCI Generative AI Sandbox 提供可按需创建的托管临时 Linux 工作区�
 | 复用一份实验环境 | 将工作区文件保存为快照，并从快照创建新沙箱。快照保留文件系统内容，恢复后可以重新启动所需进程。详见 [快照文档](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sandbox-snapshots.htm)。 |
 | 给同事看一个临时 Web 预览 | 创建沙箱时配置发布端口，运行示例 HTTP 服务并打开返回的 URL。发布链接应按敏感地址处理。详见 [网络与发布端口](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sandbox-networking.htm)。 |
 
+## 界面截图
+
+| 沙箱管理 | 命令执行 |
+| :---: | :---: |
+| [![显示运行中资源的沙箱列表](docs/screenshot/ScreenShot_sandbox.png)](docs/screenshot/ScreenShot_sandbox.png) | [![显示执行输出和历史记录的命令调试页](docs/screenshot/ScreenShot_command.png)](docs/screenshot/ScreenShot_command.png) |
+| **工作区文件** | **快照管理** |
+| [![显示 Python 文件预览的工作区文件页](docs/screenshot/ScreenShot_file.png)](docs/screenshot/ScreenShot_file.png) | [![提供恢复和删除操作的快照列表](docs/screenshot/ScreenShot_snapshot.png)](docs/screenshot/ScreenShot_snapshot.png) |
+
 ## 快速开始
 
 准备已安装 [uv](https://docs.astral.sh/uv/) 的电脑、本机 OCI API 签名配置，以及一个在支持区域内已启用 Sandbox 的 OCI Generative AI Project。连接时需要 **Profile、Region 和 Project OCID**。配置步骤见 [本地运行与配置](docs/operations.md)，区域可查阅 [Oracle 支持区域列表](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sandbox-regions.htm)。

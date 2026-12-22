@@ -22,6 +22,14 @@ Sandbox Playground is an open-source web app that runs locally and connects to y
 | Reuse a prepared workspace | Snapshot the workspace files and use the snapshot to create another sandbox. A snapshot preserves filesystem contents. Start any required processes again after restoring. See the [snapshot documentation](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sandbox-snapshots.htm). |
 | Share a temporary web preview | Publish a port when creating the sandbox, run the sample HTTP server, and open the URL returned by OCI. Treat that URL as sensitive. See the [networking documentation](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sandbox-networking.htm). |
 
+## Screenshots
+
+| Sandbox management | Command execution |
+| :---: | :---: |
+| [![Sandbox list showing a running sandbox](docs/screenshot/ScreenShot_sandbox.png)](docs/screenshot/ScreenShot_sandbox.png) | [![Command editor with execution output and history](docs/screenshot/ScreenShot_command.png)](docs/screenshot/ScreenShot_command.png) |
+| **Workspace files** | **Snapshots** |
+| [![Workspace file browser with a Python file preview](docs/screenshot/ScreenShot_file.png)](docs/screenshot/ScreenShot_file.png) | [![Snapshot list with restore and delete actions](docs/screenshot/ScreenShot_snapshot.png)](docs/screenshot/ScreenShot_snapshot.png) |
+
 ## Quick start
 
 Install [uv](https://docs.astral.sh/uv/) and set up an OCI API signing profile on your machine. You also need an OCI Generative AI project with Sandbox enabled in a [supported region](https://docs.oracle.com/en-us/iaas/Content/generative-ai/sandbox-regions.htm). Have your **Profile**, **Region**, and **Project OCID** ready. See [Local setup and configuration (Chinese)](docs/operations.md).
