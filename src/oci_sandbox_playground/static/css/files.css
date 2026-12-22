@@ -1,0 +1,60 @@
+.files-page { overflow: hidden; }
+.files-page .files-tools {
+  justify-content: space-between;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.files-page .files-tools .row { flex-shrink: 0; gap: 8px; }
+.files-page .el-button + .el-button { margin-left: 0; }
+.files-page .el-icon { flex: none; font-size: 16px; }
+.files-page .files-tools .el-button > span { gap: 5px; }
+.files-page .el-breadcrumb { min-width: 0; flex: 1 1 160px; }
+.files-page .el-breadcrumb__item { max-width: 100%; line-height: 28px; display: flex; align-items: center; }
+.files-page .el-breadcrumb__inner { min-width: 0; }
+.files-page .el-breadcrumb .file-link { white-space: normal; overflow-wrap: anywhere; }
+.files-page .el-splitter { height: clamp(405px, 100vh - 353px, 860px); }
+.files-page .el-table { font-size: 13px; }
+.files-page .el-table .cell { padding: 0 8px; font-size: 13px; }
+.files-page .el-table .cell:first-child { font-variant-numeric: tabular-nums; }
+.files-page .el-table .el-button { padding: 2px; }
+.files-page .el-table__row { cursor: pointer; }
+.files-page .file-active { --el-table-tr-bg-color: var(--el-color-primary-light-9); color: var(--primary); }
+.files-page .file-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+}
+.files-page .file-link:hover:not(:disabled), .files-page .el-breadcrumb .file-link:not(:disabled) { color: var(--primary); }
+.files-page .file-link:disabled { cursor: default; }
+.files-page .file-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files-view { display: flex; flex-direction: column; height: 100%; }
+.files-view .files-tools { padding: 10px 14px; min-height: 46px; }
+.files-view .files-tools:first-child { flex-wrap: nowrap; }
+.files-view .files-tools:last-child { border-bottom: 0; border-top: 1px solid var(--line); }
+.files-content { flex: 1; min-height: 0; overflow: auto; }
+.files-content .el-image { width: 100%; height: 100%; }
+.files-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  height: 100%;
+  background: #fafbfd;
+}
+.files-page .files-empty .el-icon { color: var(--primary); font-size: 30px; background: #eef0ff; border-radius: 15px; width: 60px; height: 60px; margin-bottom: 6px; }
+.files-empty strong { font-size: 16px; }

@@ -1,0 +1,93 @@
+.cmd-workspace {
+  height: max(510px, calc(100dvh - 260px));
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.cmd-workspace .el-splitter-panel { overflow: hidden; }
+.cmd-workspace .el-splitter-bar__dragger::after { background: var(--line); }
+.cmd-workspace .el-splitter-bar__dragger:hover::after { background: var(--primary); }
+.cmd-input-output { background: #f0f3f9; }
+.cmd-input-output > .el-splitter-panel:first-child { padding-bottom: 10px; }
+.cmd-input-output > .el-splitter-panel:last-child { padding-top: 10px; }
+.cmd-input-output > .el-splitter-bar .el-splitter-bar__dragger-vertical { height: 20px !important; }
+.cmd-input-output .el-splitter-bar__dragger-vertical::before {
+  width: 42px; height: 4px; border-radius: 2px; background: #b6c2d5;
+}
+.cmd-workspace .el-button + .el-button { margin-left: 0; }
+.cmd-workspace .el-button .el-icon + span, .cmd-toolbar .el-button .el-icon:first-child,
+.cmd-run .el-button .el-icon { margin-right: 5px; }
+.cmd-toolbar .el-button .el-icon:last-child:not(:only-child) { margin-left: 6px; }
+.cmd-workspace .cmd-grow { flex: 1; }
+.cmd-section, .cmd-history {
+  height: 100%; display: flex; flex-direction: column;
+  min-height: 0; min-width: 0; background: white;
+}
+.cmd-workspace:has(.cmd-full) { container-type: normal; }
+.cmd-full { position: fixed; inset: 0; z-index: 1800; }
+.cmd-toolbar, .cmd-run, .cmd-history > header { padding: 10px 14px; }
+.cmd-toolbar .el-segmented, .cmd-run .el-segmented { flex-shrink: 0; }
+.cmd-toolbar .cmd-dir { min-width: 75px; flex: 1; }
+.cmd-toolbar .cmd-dir input, .cmd-id { font: 13px Consolas, monospace; }
+.cmd-toolbar .cmd-timeout { white-space: nowrap; gap: 6px; color: var(--muted); font-size: 13px; }
+.cmd-toolbar .el-input-number { width: 58px; }
+.cmd-toolbar .el-input-number .el-input__wrapper { padding-inline: 5px; }
+.cmd-edit, .cmd-console, .cmd-list { min-height: 0; flex: 1; }
+.cmd-edit { background: #111827; }
+.cmd-run .el-button { min-width: 90px; }
+.cmd-hint { font: 12px Consolas, monospace; }
+.cmd-output-header { min-height: 42px; padding-inline: 16px 10px; gap: 6px; }
+.cmd-output-header .el-checkbox__label { font-size: 12px; }
+.cmd-output-header .el-checkbox { margin-right: 4px; }
+.cmd-console {
+  background: #111827; color: #e2e8f0; overflow: auto; padding: 14px 18px;
+  font: 14px/1.65 'Cascadia Code', Consolas, monospace;
+}
+.cmd-console pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.cmd-console .STDERR { color: #fda4af; }
+.cmd-placeholder { color: #98a8bf; font-size: 13px; }
+.cmd-placeholder span { color: #a5b4fc; margin-right: 6px; }
+.cmd-section .cmd-status {
+  padding: 6px 14px; min-height: 36px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.cmd-status .el-button { color: inherit; font-size: 12px; }
+.cmd-status .cmd-id { min-width: 0; }
+.cmd-status .cmd-id span, .cmd-item code, .cmd-past code {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cmd-status a { color: var(--primary); }
+.cmd-section .cmd-status .el-button--danger, .cmd-bad { color: #dc2626; }
+.cmd-ok { color: #15803d; }
+.cmd-past { padding: 6px 16px; background: #eef2ff; }
+.cmd-past code { flex: 1; font-size: 12px; }
+.cmd-history > header { border-bottom: 1px solid var(--line); font-weight: 600; gap: 2px; }
+.cmd-list { overflow: auto; }
+.cmd-item {
+  background: white; text-align: left; color: inherit; cursor: pointer;
+  width: 100%; padding: 15px 16px; display: grid; gap: 6px 9px;
+  grid-template-columns: 16px minmax(0, 1fr); align-items: center;
+  border: none; border-bottom: 1px solid var(--line);
+}
+.cmd-item code { font: 13px Consolas, monospace; }
+.cmd-item small { font-size: 12px; color: var(--muted); grid-column: 2; }
+.cmd-item-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.cmd-item-meta time { white-space: nowrap; }
+.cmd-item .cmd-item-meta code { max-width: 100%; font-size: 11px; }
+.cmd-item .el-icon { font-size: 16px; }
+.cmd-item:disabled { cursor: wait; }
+.cmd-item:hover:not(:disabled) { background: #f6f8fb; }
+.cmd-item.selected { background: #eef2ff; box-shadow: inset 3px 0 var(--primary); }
+.cmd-history .cmd-more { width: 100%; }
+.cmd-workspace .cmd-reopen { writing-mode: vertical-rl; padding: 10px 6px; height: auto; align-self: flex-start; }
+@container (max-width: 900px) {
+  .cmd-toolbar, .cmd-run { gap: 6px; padding-inline: 7px; }
+  .cmd-toolbar .el-input-number { width: 43px; }
+  .cmd-hint { display: none; }
+}
+@container (max-width: 740px) {
+  .cmd-toolbar { flex-wrap: wrap; }
+  .cmd-toolbar .cmd-dir { order: 2; flex-basis: 100%; }
+  .cmd-section .cmd-status { flex-wrap: wrap; gap: 4px; }
+}
